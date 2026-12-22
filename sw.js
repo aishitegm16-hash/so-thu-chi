@@ -1,4 +1,4 @@
-const CACHE='so-quan-ly-v10-shell-8';
+const CACHE='so-quan-ly-v10-shell-9';
 const SHELL=['./index.html','./manifest.webmanifest','./icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('so-quan-ly-v10-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
